@@ -1,0 +1,397 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #050a15;
+  background-image:
+    radial-gradient(ellipse at top, #0d1f3c 0%, #050a15 60%),
+    radial-gradient(ellipse at bottom, #1a0a0a 0%, transparent 70%);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+}
+
+/* ========== HEADER ========== */
+header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  background: linear-gradient(180deg, #0d1f3c 0%, transparent 100%);
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, transparent, #e63946, #fff, #e63946, transparent) 1;
+  position: relative;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(230, 57, 70, 0.8),
+    0 0 40px rgba(230, 57, 70, 0.4);
+  letter-spacing: 4px;
+}
+
+header p {
+  color: #8ab4f8;
+  font-size: 1rem;
+  margin-top: 6px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.header-flags {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  letter-spacing: 8px;
+}
+
+/* ========== BOTÃO ========== */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+#btn-iniciar {
+  display: block;
+  margin: 0 auto 48px;
+  padding: 14px 48px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #e63946, #c1121f);
+  border: 2px solid #e63946;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 20px rgba(230, 57, 70, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.2s;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+
+#btn-iniciar:hover {
+  background: linear-gradient(135deg, #ff4757, #e63946);
+  box-shadow: 0 0 35px rgba(230, 57, 70, 0.8);
+  transform: translateY(-1px);
+}
+
+#btn-iniciar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ========== TÍTULOS DE SEÇÃO ========== */
+section h2 {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 32px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e63946, transparent);
+}
+
+/* ========== GRID DOS GRUPOS ========== */
+.grupos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+@media (max-width: 900px) {
+  .grupos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ========== CARD DE GRUPO ========== */
+.grupo-card {
+  background: linear-gradient(135deg, #0d1829 0%, #0a1220 100%);
+  border: 1px solid #1e3a5f;
+  border-radius: 6px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 15px rgba(230, 57, 70, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Borda brilhante no topo do card */
+.grupo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #e63946, #8ab4f8, #e63946);
+}
+
+.grupo-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+  background: linear-gradient(135deg, #1a0a0a, #0d1829);
+  letter-spacing: 2px;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.grupo-card ul {
+  list-style: none;
+  padding: 8px 0;
+}
+
+.grupo-card ul li {
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  color: #c8d6e5;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.grupo-card ul li:hover {
+  background: rgba(230, 57, 70, 0.08);
+}
+
+.grupo-card ul li:last-child {
+  border-bottom: none;
+}
+
+/* ========== RESULTADOS FASE DE GRUPOS ========== */
+.grupo-resultados {
+  margin-bottom: 48px;
+  background: linear-gradient(135deg, #0d1829 0%, #0a1220 100%);
+  border: 1px solid #1e3a5f;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.grupo-resultados::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #e63946, #8ab4f8, #e63946);
+}
+
+.grupo-titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #1a0a0a, #0d1829);
+  letter-spacing: 2px;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.rodada-titulo {
+  color: #8ab4f8;
+  font-size: 0.75rem;
+  margin: 0;
+  padding: 8px 20px 4px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+/* ========== CARD DE PARTIDA ========== */
+.partida-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.4);
+  gap: 12px;
+  flex-wrap: wrap;
+  transition: background 0.15s;
+}
+
+.partida-card:hover {
+  background: rgba(138, 180, 248, 0.04);
+}
+
+.partida-card .times {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c8d6e5;
+  flex: 1;
+  text-align: center;
+}
+
+.partida-card .placar {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  color: #e63946;
+  font-weight: 700;
+  text-align: center;
+  min-width: 70px;
+  text-shadow: 0 0 10px rgba(230, 57, 70, 0.5);
+}
+
+.partida-card .resultado {
+  font-size: 0.8rem;
+  color: #8ab4f8;
+  text-align: right;
+  min-width: 100px;
+}
+
+/* ========== TABELA DE CLASSIFICAÇÃO ========== */
+.tabela-grupo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.tabela-grupo th {
+  background: rgba(230, 57, 70, 0.2);
+  color: #8ab4f8;
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.tabela-grupo td {
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.4);
+  color: #c8d6e5;
+}
+
+.tabela-grupo tr.classificado td {
+  background: rgba(138, 180, 248, 0.07);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tabela-grupo tr.classificado td:first-child {
+  border-left: 2px solid #e63946;
+}
+
+/* ========== ELIMINATÓRIAS ========== */
+#eliminatorias {
+  margin-top: 48px;
+}
+
+.fase-eliminatoria {
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #0d1829, #0a1220);
+  border: 1px solid #1e3a5f;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.fase-eliminatoria::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8ab4f8, #e63946, #8ab4f8);
+}
+
+.fase-titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+  padding: 14px 20px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #0d1f3c, #0d1829);
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.times.vencedor {
+  color: #4cff91 !important;
+  text-shadow: 0 0 8px rgba(76, 255, 145, 0.4);
+}
+
+.times.eliminado {
+  color: #ff6b6b !important;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.placar small {
+  display: block;
+  font-size: 0.7rem;
+  color: #8ab4f8;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* ========== CAMPEÃO ========== */
+#campeao {
+  text-align: center;
+  margin-top: 56px;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, #1a0a0a 0%, #0d1829 50%, #1a0a0a 100%);
+  border: 1px solid #e63946;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+#campeao::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FFD700, #e63946, #FFD700, transparent);
+}
+
+#campeao h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  color: #FFD700;
+  border: none;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  letter-spacing: 4px;
+}
+
+#campeao h2::after {
+  display: none;
+}
+
+#campeao p {
+  font-size: 2rem;
+  margin-top: 16px;
+  color: #fff;
+  font-weight: 700;
+}
+
+#campeao .trofeu {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
