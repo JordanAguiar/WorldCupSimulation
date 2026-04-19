@@ -9,10 +9,16 @@
 <body>
 
   <header>
-  <div class="header-flags">🇺🇸 🍁 🇲🇽</div>
-  <h1>WORLD CUP 2026</h1>
+  <div class="header-flags">🇨🇦 🇺🇸 🇲🇽</div>
+  <h1>
+    <span class="destaque-azul">FIFA </span>
+    WORLD CUP
+    <span class="destaque-vermelho"> 2026</span>
+  </h1>
   <p>Simulador de Torneio</p>
-</header>
+  <div class="header-sub">June 11 – July 19 · Canada · Mexico · USA</div>
+  <button id="btn-tema" title="Alternar tema">🌙 Modo Noturno</button>
+  </header>
 
   <main>
   <button id="btn-iniciar">Sortear Grupos e Iniciar</button>
@@ -30,8 +36,13 @@
   <div class="aba-conteudo" id="fase-grupos"></div>
   <div class="aba-conteudo" id="eliminatorias"></div>
   <div class="aba-conteudo" id="campeao"></div>
-</main>
+  </main>
 
-  <script src="script.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sorteio.js"></script>
+  <script src="js/simulacao.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tema.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

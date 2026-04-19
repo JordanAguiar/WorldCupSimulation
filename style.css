@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -7,99 +7,148 @@
 }
 
 body {
-  background-color: #050a15;
-  background-image:
-    radial-gradient(ellipse at top, #0d1f3c 0%, #050a15 60%),
-    radial-gradient(ellipse at bottom, #1a0a0a 0%, transparent 70%);
-  color: #fff;
-  font-family: 'Rajdhani', sans-serif;
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  font-family: 'Inter', sans-serif;
   min-height: 100vh;
 }
 
 /* ========== HEADER ========== */
 header {
+  background-color: #fff;
   text-align: center;
   padding: 32px 16px 24px;
-  background: linear-gradient(180deg, #0d1f3c 0%, transparent 100%);
-  border-bottom: 2px solid;
-  border-image: linear-gradient(90deg, transparent, #e63946, #fff, #e63946, transparent) 1;
+  border-bottom: 4px solid #1a1a1a;
   position: relative;
 }
 
-header h1 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 3rem;
-  font-weight: 900;
-  color: #fff;
-  text-shadow:
-    0 0 20px rgba(230, 57, 70, 0.8),
-    0 0 40px rgba(230, 57, 70, 0.4);
-  letter-spacing: 4px;
+.header-flags {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  letter-spacing: 6px;
 }
+
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+header h1 span.destaque-azul { color: #0057A8; }
+header h1 span.destaque-verde { color: #00A651; }
+header h1 span.destaque-vermelho { color: #EF3340; }
 
 header p {
-  color: #8ab4f8;
-  font-size: 1rem;
+  color: #666;
+  font-size: 0.85rem;
   margin-top: 6px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-transform: uppercase;
+  font-weight: 600;
 }
 
-.header-flags {
-  font-size: 2rem;
-  margin-bottom: 8px;
-  letter-spacing: 8px;
+.header-sub {
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 4px;
+  letter-spacing: 2px;
 }
 
-/* ========== BOTÃO ========== */
+/* ========== MAIN ========== */
 main {
-  max-width: 1400px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 32px 16px;
 }
 
+/* ========== BOTÃO ========== */
 #btn-iniciar {
   display: block;
-  margin: 0 auto 48px;
+  margin: 0 auto 40px;
   padding: 14px 48px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
   color: #fff;
-  background: linear-gradient(135deg, #e63946, #c1121f);
-  border: 2px solid #e63946;
-  border-radius: 4px;
+  background-color: #0057A8;
+  border: none;
+  border-radius: 2px;
   cursor: pointer;
   text-transform: uppercase;
-  box-shadow:
-    0 0 20px rgba(230, 57, 70, 0.5),
-    inset 0 1px 0 rgba(255,255,255,0.1);
   transition: all 0.2s;
-  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  border-bottom: 4px solid #003d7a;
 }
 
 #btn-iniciar:hover {
-  background: linear-gradient(135deg, #ff4757, #e63946);
-  box-shadow: 0 0 35px rgba(230, 57, 70, 0.8);
-  transform: translateY(-1px);
+  background-color: #EF3340;
+  border-bottom-color: #b5000f;
+  transform: translateY(-2px);
 }
 
 #btn-iniciar:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
 
+/* ========== ABAS ========== */
+.abas {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  border-bottom: 3px solid #1a1a1a;
+}
+
+.aba {
+  padding: 12px 28px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #666;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  clip-path: none;
+}
+
+.aba:hover {
+  color: #0057A8;
+  background: rgba(0, 87, 168, 0.05);
+}
+
+.aba.ativa {
+  color: #EF3340;
+  border-bottom: 3px solid #EF3340;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ========== CONTEÚDO DAS ABAS ========== */
+.aba-conteudo {
+  display: none;
+}
+
+.aba-conteudo.ativa {
+  display: block;
+}
+
 /* ========== TÍTULOS DE SEÇÃO ========== */
 section h2 {
-  text-align: center;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.6rem;
-  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  letter-spacing: 4px;
   margin-bottom: 32px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  text-align: center;
   position: relative;
   padding-bottom: 12px;
 }
@@ -110,9 +159,9 @@ section h2::after {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 120px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #e63946, transparent);
+  width: 60px;
+  height: 3px;
+  background-color: #EF3340;
 }
 
 /* ========== GRID DOS GRUPOS ========== */
@@ -120,7 +169,7 @@ section h2::after {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 
 @media (max-width: 900px) {
@@ -129,97 +178,80 @@ section h2::after {
 
 /* ========== CARD DE GRUPO ========== */
 .grupo-card {
-  background: linear-gradient(135deg, #0d1829 0%, #0a1220 100%);
-  border: 1px solid #1e3a5f;
-  border-radius: 6px;
-  padding: 0;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-radius: 2px;
   overflow: hidden;
-  position: relative;
-  box-shadow:
-    0 0 15px rgba(230, 57, 70, 0.15),
-    inset 0 1px 0 rgba(255,255,255,0.05);
+  border-top: 4px solid #0057A8;
 }
 
-/* Borda brilhante no topo do card */
-.grupo-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #e63946, #8ab4f8, #e63946);
-}
+.grupo-card:nth-child(2n) { border-top-color: #EF3340; }
+.grupo-card:nth-child(3n) { border-top-color: #00A651; }
 
 .grupo-card h3 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.95rem;
-  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: #1a1a1a;
   text-align: center;
   padding: 12px;
-  background: linear-gradient(135deg, #1a0a0a, #0d1829);
-  letter-spacing: 2px;
-  border-bottom: 1px solid #1e3a5f;
+  background: #f5f5f5;
+  letter-spacing: 3px;
+  border-bottom: 2px solid #1a1a1a;
 }
 
 .grupo-card ul {
   list-style: none;
-  padding: 8px 0;
 }
 
 .grupo-card ul li {
-  padding: 7px 14px;
+  padding: 9px 14px;
   font-size: 0.9rem;
-  color: #c8d6e5;
-  border-bottom: 1px solid rgba(30, 58, 95, 0.5);
+  color: #333;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.15s;
-}
-
-.grupo-card ul li:hover {
-  background: rgba(230, 57, 70, 0.08);
 }
 
 .grupo-card ul li:last-child {
   border-bottom: none;
 }
 
+.grupo-card ul li:hover {
+  background: #f9f9f9;
+}
+
 /* ========== RESULTADOS FASE DE GRUPOS ========== */
 .grupo-resultados {
-  margin-bottom: 48px;
-  background: linear-gradient(135deg, #0d1829 0%, #0a1220 100%);
-  border: 1px solid #1e3a5f;
-  border-radius: 6px;
+  margin-bottom: 40px;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-radius: 2px;
   overflow: hidden;
-  position: relative;
+  border-top: 4px solid #0057A8;
 }
 
-.grupo-resultados::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #e63946, #8ab4f8, #e63946);
-}
+.grupo-resultados:nth-child(2n) { border-top-color: #EF3340; }
+.grupo-resultados:nth-child(3n) { border-top-color: #00A651; }
 
 .grupo-titulo {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1rem;
-  color: #fff;
-  padding: 14px 20px;
-  background: linear-gradient(135deg, #1a0a0a, #0d1829);
-  letter-spacing: 2px;
-  border-bottom: 1px solid #1e3a5f;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  padding: 12px 20px;
+  background: #f5f5f5;
+  letter-spacing: 3px;
+  border-bottom: 2px solid #1a1a1a;
 }
 
 .rodada-titulo {
-  color: #8ab4f8;
-  font-size: 0.75rem;
-  margin: 0;
-  padding: 8px 20px 4px;
+  color: #999;
+  font-size: 0.7rem;
+  padding: 10px 20px 4px;
   text-transform: uppercase;
   letter-spacing: 2px;
-  opacity: 0.8;
+  font-weight: 700;
 }
 
 /* ========== CARD DE PARTIDA ========== */
@@ -228,39 +260,42 @@ section h2::after {
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
-  border-bottom: 1px solid rgba(30, 58, 95, 0.4);
+  border-bottom: 1px solid #eee;
   gap: 12px;
   flex-wrap: wrap;
   transition: background 0.15s;
 }
 
 .partida-card:hover {
-  background: rgba(138, 180, 248, 0.04);
+  background: #fafafa;
 }
 
 .partida-card .times {
   font-size: 0.95rem;
-  font-weight: 600;
-  color: #c8d6e5;
+  font-weight: 700;
+  color: #1a1a1a;
   flex: 1;
   text-align: center;
 }
 
 .partida-card .placar {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.1rem;
-  color: #e63946;
-  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: #0057A8;
+  font-weight: 400;
   text-align: center;
   min-width: 70px;
-  text-shadow: 0 0 10px rgba(230, 57, 70, 0.5);
+  letter-spacing: 2px;
 }
 
 .partida-card .resultado {
-  font-size: 0.8rem;
-  color: #8ab4f8;
+  font-size: 0.75rem;
+  color: #999;
   text-align: right;
   min-width: 100px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 /* ========== TABELA DE CLASSIFICAÇÃO ========== */
@@ -271,111 +306,96 @@ section h2::after {
 }
 
 .tabela-grupo th {
-  background: rgba(230, 57, 70, 0.2);
-  color: #8ab4f8;
+  background: #1a1a1a;
+  color: #fff;
   padding: 8px 12px;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
 }
 
 .tabela-grupo td {
-  padding: 8px 12px;
+  padding: 9px 12px;
   text-align: center;
-  border-bottom: 1px solid rgba(30, 58, 95, 0.4);
-  color: #c8d6e5;
-}
-
-.tabela-grupo tr.classificado td {
-  background: rgba(138, 180, 248, 0.07);
-  color: #fff;
+  border-bottom: 1px solid #eee;
+  color: #333;
   font-weight: 600;
 }
 
+.tabela-grupo tr.classificado td {
+  background: #f0f7ff;
+  color: #0057A8;
+}
+
 .tabela-grupo tr.classificado td:first-child {
-  border-left: 2px solid #e63946;
+  border-left: 3px solid #0057A8;
 }
 
 /* ========== ELIMINATÓRIAS ========== */
 #eliminatorias {
-  margin-top: 48px;
+  margin-top: 16px;
 }
 
 .fase-eliminatoria {
-  margin-bottom: 40px;
-  background: linear-gradient(135deg, #0d1829, #0a1220);
-  border: 1px solid #1e3a5f;
-  border-radius: 6px;
+  margin-bottom: 32px;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-radius: 2px;
   overflow: hidden;
-  position: relative;
-}
-
-.fase-eliminatoria::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #8ab4f8, #e63946, #8ab4f8);
+  border-top: 4px solid #EF3340;
 }
 
 .fase-titulo {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1rem;
-  color: #fff;
-  padding: 14px 20px;
-  letter-spacing: 2px;
-  background: linear-gradient(135deg, #0d1f3c, #0d1829);
-  border-bottom: 1px solid #1e3a5f;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  padding: 12px 20px;
+  background: #f5f5f5;
+  letter-spacing: 3px;
+  border-bottom: 2px solid #1a1a1a;
 }
 
 .times.vencedor {
-  color: #4cff91 !important;
-  text-shadow: 0 0 8px rgba(76, 255, 145, 0.4);
+  color: #00A651 !important;
+  font-weight: 800 !important;
 }
 
 .times.eliminado {
-  color: #ff6b6b !important;
+  color: #ccc !important;
   text-decoration: line-through;
-  opacity: 0.6;
+  font-weight: 400 !important;
 }
 
 .placar small {
   display: block;
   font-size: 0.7rem;
-  color: #8ab4f8;
+  color: #999;
   text-align: center;
   margin-top: 2px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 1px;
 }
 
 /* ========== CAMPEÃO ========== */
 #campeao {
   text-align: center;
-  margin-top: 56px;
-  padding: 48px 32px;
-  background: linear-gradient(135deg, #1a0a0a 0%, #0d1829 50%, #1a0a0a 100%);
-  border: 1px solid #e63946;
-  border-radius: 8px;
+  margin-top: 40px;
+  padding: 56px 32px;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-top: 6px solid #0057A8;
+  border-radius: 2px;
   position: relative;
-  overflow: hidden;
-}
-
-#campeao::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #FFD700, #e63946, #FFD700, transparent);
 }
 
 #campeao h2 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 2rem;
-  color: #FFD700;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  letter-spacing: 6px;
   border: none;
-  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
-  letter-spacing: 4px;
 }
 
 #campeao h2::after {
@@ -383,62 +403,198 @@ section h2::after {
 }
 
 #campeao p {
-  font-size: 2rem;
-  margin-top: 16px;
-  color: #fff;
-  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  margin-top: 8px;
+  color: #0057A8;
+  letter-spacing: 4px;
 }
 
 #campeao .trofeu {
   font-size: 5rem;
   display: block;
   margin-bottom: 16px;
-  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
 }
 
-/* ========== ABAS ========== */
-.abas {
+.faixa-paises {
   display: flex;
   justify-content: center;
-  gap: 4px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #999;
 }
 
-.aba {
-  padding: 10px 24px;
-  font-family: 'Orbitron', sans-serif;
+.faixa-paises span:nth-child(1) { color: #EF3340; }
+.faixa-paises span:nth-child(3) { color: #00A651; }
+
+/* ========== MODO NOTURNO ========== */
+body.dark {
+  background-color: #0d0d0d;
+  color: #f0f0f0;
+}
+
+body.dark header {
+  background-color: #111;
+  border-bottom-color: #333;
+}
+
+body.dark header p,
+body.dark .header-sub {
+  color: #aaa;
+}
+
+body.dark main {
+  background: transparent;
+}
+
+body.dark .aba {
+  color: #aaa;
+}
+
+body.dark .aba:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+
+body.dark .aba.ativa {
+  color: #EF3340;
+  border-bottom-color: #EF3340;
+}
+
+body.dark .abas {
+  border-bottom-color: #333;
+}
+
+body.dark section h2 {
+  color: #f0f0f0;
+}
+
+body.dark .grupo-card {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark .grupo-card h3 {
+  background: #111;
+  color: #f0f0f0;
+  border-bottom-color: #333;
+}
+
+body.dark .grupo-card ul li {
+  color: #ccc;
+  border-bottom-color: #2a2a2a;
+}
+
+body.dark .grupo-card ul li:hover {
+  background: #222;
+}
+
+body.dark .grupo-resultados {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark .grupo-titulo {
+  background: #111;
+  color: #f0f0f0;
+  border-bottom-color: #333;
+}
+
+body.dark .rodada-titulo {
+  color: #666;
+}
+
+body.dark .partida-card {
+  border-bottom-color: #2a2a2a;
+}
+
+body.dark .partida-card:hover {
+  background: #222;
+}
+
+body.dark .partida-card .times {
+  color: #f0f0f0;
+}
+
+body.dark .partida-card .resultado {
+  color: #666;
+}
+
+body.dark .tabela-grupo th {
+  background: #0057A8;
+}
+
+body.dark .tabela-grupo td {
+  color: #ccc;
+  border-bottom-color: #2a2a2a;
+}
+
+body.dark .tabela-grupo tr.classificado td {
+  background: #0d1f3c;
+  color: #8ab4f8;
+}
+
+body.dark .fase-eliminatoria {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark .fase-titulo {
+  background: #111;
+  color: #f0f0f0;
+  border-bottom-color: #333;
+}
+
+body.dark #campeao {
+  background: #1a1a1a;
+  border-color: #333;
+}
+
+body.dark #campeao h2 {
+  color: #f0f0f0;
+}
+
+body.dark .faixa-paises {
+  color: #555;
+}
+/* ========== BOTÃO DE TEMA ========== */
+#btn-tema {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  padding: 8px 16px;
+  font-family: 'Inter', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #8ab4f8;
-  background: transparent;
-  border: 1px solid #1e3a5f;
-  border-radius: 4px;
+  color: #1a1a1a;
+  background: #f5f5f5;
+  border: 2px solid #1a1a1a;
+  border-radius: 2px;
   cursor: pointer;
-  text-transform: uppercase;
   transition: all 0.2s;
-  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  text-transform: uppercase;
 }
 
-.aba:hover {
-  background: rgba(138, 180, 248, 0.08);
+#btn-tema:hover {
+  background: #1a1a1a;
   color: #fff;
-  border-color: #8ab4f8;
 }
 
-.aba.ativa {
-  background: linear-gradient(135deg, #e63946, #c1121f);
-  color: #fff;
-  border-color: #e63946;
-  box-shadow: 0 0 15px rgba(230, 57, 70, 0.4);
+body.dark #btn-tema {
+  background: #222;
+  color: #f0f0f0;
+  border-color: #555;
 }
 
-/* ========== CONTEÚDO DAS ABAS ========== */
-.aba-conteudo {
-  display: none;
+body.dark #btn-tema:hover {
+  background: #f0f0f0;
+  color: #1a1a1a;
 }
-
-.aba-conteudo.ativa {
-  display: block;
+body.dark header h1 {
+  color: #e0e0e0;
 }
