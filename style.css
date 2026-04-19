@@ -16,10 +16,25 @@ body {
 /* ========== HEADER ========== */
 header {
   background-color: #fff;
+  background-image: url('img/bg-header.png');
+  background-size: cover;
+  background-position: center;
   text-align: center;
-  padding: 32px 16px 24px;
+  padding: 48px 16px 32px;
   border-bottom: 4px solid #1a1a1a;
   position: relative;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 0;
+}
+
+header > * {
+  position: relative;
+  z-index: 1;
 }
 
 .header-flags {
@@ -42,7 +57,7 @@ header h1 span.destaque-verde { color: #00A651; }
 header h1 span.destaque-vermelho { color: #EF3340; }
 
 header p {
-  color: #666;
+  color: #232222;
   font-size: 0.85rem;
   margin-top: 6px;
   letter-spacing: 4px;
@@ -52,7 +67,7 @@ header p {
 
 .header-sub {
   font-size: 0.75rem;
-  color: #999;
+  color: #232222;
   margin-top: 4px;
   letter-spacing: 2px;
 }
@@ -437,8 +452,11 @@ body.dark {
   color: #f0f0f0;
 }
 
+body.dark header::before {
+  background: rgba(0, 0, 0, 0.65);
+}
+
 body.dark header {
-  background-color: #111;
   border-bottom-color: #333;
 }
 
