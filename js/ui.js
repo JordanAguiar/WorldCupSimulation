@@ -4,8 +4,6 @@ function navegarParaAba(id) {
 
   document.querySelector(`.aba[data-aba="${id}"]`).classList.add("ativa");
   document.getElementById(id).classList.add("ativa");
-
-  // Scrolla suavemente para o topo
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function exibirGrupos(grupos) {

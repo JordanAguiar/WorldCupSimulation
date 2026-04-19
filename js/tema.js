@@ -1,7 +1,5 @@
 function inicializarTema() {
   const btnTema = document.getElementById("btn-tema");
-
-  // Verifica se o usuário já tinha preferência salva
   const temaSalvo = localStorage.getItem("tema");
   if (temaSalvo === "dark") {
     document.body.classList.add("dark");

@@ -7,7 +7,7 @@ async function buscarSelecoes() {
   const resposta = await fetch(`${API_BASE}/GetAllTeams`, {
     method: "GET",
     headers: {
-      "git-user": GIT_USER  // header obrigatório exigido pela API
+      "git-user": GIT_USER
     }
   });
 
