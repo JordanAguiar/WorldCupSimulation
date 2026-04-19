@@ -15,13 +15,22 @@
 </header>
 
   <main>
-    <button id="btn-iniciar">Sortear Grupos e Iniciar</button>
+  <button id="btn-iniciar">Sortear Grupos e Iniciar</button>
 
-    <section id="grupos"></section>
-    <section id="fase-grupos"></section>
-    <section id="eliminatorias"></section>
-    <section id="campeao"></section>
-  </main>
+  <!-- Navegação das abas -->
+  <nav class="abas" id="abas" style="display:none">
+    <button class="aba ativa" data-aba="grupos">Grupos</button>
+    <button class="aba" data-aba="fase-grupos">Fase de Grupos</button>
+    <button class="aba" data-aba="eliminatorias">Eliminatórias</button>
+    <button class="aba" data-aba="campeao">Campeão</button>
+  </nav>
+
+  <!-- Conteúdo das abas -->
+  <div class="aba-conteudo ativa" id="grupos"></div>
+  <div class="aba-conteudo" id="fase-grupos"></div>
+  <div class="aba-conteudo" id="eliminatorias"></div>
+  <div class="aba-conteudo" id="campeao"></div>
+</main>
 
   <script src="script.js"></script>
 </body>

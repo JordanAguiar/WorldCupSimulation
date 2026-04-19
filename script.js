@@ -16,27 +16,67 @@ async function iniciar() {
   btnIniciar.disabled = true;
   btnIniciar.textContent = "Carregando...";
 
+  secaoGrupos.innerHTML = "";
+  secaoFaseGrupos.innerHTML = "";
+  secaoEliminatorias.innerHTML = "";
+  secaoCampeao.innerHTML = "";
+
+  // Mostra as abas
+  document.getElementById("abas").style.display = "flex";
+  inicializarAbas();
+
   try {
+    // ── Grupos ──
     const selecoes = await buscarSelecoes();
     const grupos = sortearGrupos(selecoes);
     exibirGrupos(grupos);
+    navegarParaAba("grupos"); // vai para aba grupos
 
-    const resultados = simularFaseGrupos(grupos);
-    exibirFaseGrupos(resultados, grupos);
+    // ── Fase de Grupos ──
+    const resultadosGrupos = simularFaseGrupos(grupos);
+    exibirFaseGrupos(resultadosGrupos, grupos);
 
-    // Novidade aqui ↓
-    secaoEliminatorias.innerHTML = `<h2>🏆 Eliminatórias</h2>`;
-
+    // ── Eliminatórias ──
+    secaoEliminatorias.innerHTML = `<h2>Eliminatórias</h2>`;
     const classificados = pegarClassificados(grupos);
     const oitavas = montarOitavas(classificados);
     const resultadosOitavas = simularFase(oitavas);
-    exibirFaseEliminatoria("⚔️ Oitavas de Final", resultadosOitavas);
+    exibirFaseEliminatoria("— Oitavas de Final", resultadosOitavas);
 
-    btnIniciar.textContent = "✅ Oitavas simuladas!";
+    const quartas = montarProximaFase(resultadosOitavas);
+    const resultadosQuartas = simularFase(quartas);
+    exibirFaseEliminatoria("— Quartas de Final", resultadosQuartas);
+
+    const semi = montarProximaFase(resultadosQuartas);
+    const resultadosSemi = simularFase(semi);
+    exibirFaseEliminatoria("— Semifinal", resultadosSemi);
+
+    const final = montarProximaFase(resultadosSemi);
+    const resultadoFinal = simularFase(final);
+    exibirFaseEliminatoria("— Final", resultadoFinal);
+
+    // ── Campeão ──
+    const campeao = resultadoFinal[0].vencedor;
+    exibirCampeao(campeao);
+
+    // ── POST para API ──
+    try {
+      await enviarResultadoFinal(resultadoFinal);
+      exibirStatusEnvio(true);
+    } catch (erroEnvio) {
+      console.error("Erro ao enviar resultado:", erroEnvio);
+      exibirStatusEnvio(false);
+    }
+
+    // Navega automaticamente para o campeão no final
+    navegarParaAba("grupos");
+
+    btnIniciar.textContent = "Simular Novamente";
+    btnIniciar.disabled = false;
 
   } catch (erro) {
     console.error("Erro:", erro);
-    btnIniciar.textContent = "❌ Erro ao carregar. Tente novamente.";
+    btnIniciar.textContent = "Erro ao carregar. Tente novamente.";
     btnIniciar.disabled = false;
   }
 }
@@ -84,7 +124,7 @@ function sortearGrupos(selecoes) {
   return grupos;
 }
 function exibirGrupos(grupos) {
-  secaoGrupos.innerHTML = `<h2>🌍 Fase de Grupos</h2><div class="grupos-grid"></div>`;
+  secaoGrupos.innerHTML = `<h2>Fase de Grupos</h2><div class="grupos-grid"></div>`;
   const grid = secaoGrupos.querySelector(".grupos-grid");
 
   Object.entries(grupos).forEach(([nome, selecoes]) => {
@@ -172,7 +212,7 @@ function simularFaseGrupos(grupos) {
 }
 
 function exibirFaseGrupos(resultadosPorGrupo, grupos) {
-  secaoFaseGrupos.innerHTML = `<h2>⚽ Resultados da Fase de Grupos</h2>`;
+  secaoFaseGrupos.innerHTML = `<h2>Resultados da Fase de Grupos</h2>`;
 
   Object.entries(resultadosPorGrupo).forEach(([nomeGrupo, rodadas]) => {
     const bloco = document.createElement("div");
@@ -343,4 +383,108 @@ function exibirFaseEliminatoria(titulo, resultados) {
   });
 
   secaoEliminatorias.appendChild(bloco);
+}
+function montarProximaFase(resultadosFaseAnterior) {
+  const proximaFase = [];
+
+  // Pega os vencedores de 2 em 2 e forma novos confrontos
+  for (let i = 0; i < resultadosFaseAnterior.length; i += 2) {
+    proximaFase.push({
+      timeA: resultadosFaseAnterior[i].vencedor,
+      timeB: resultadosFaseAnterior[i + 1].vencedor
+    });
+  }
+
+  return proximaFase;
+}
+function exibirCampeao(campeao) {
+  secaoCampeao.innerHTML = `
+    <span class="trofeu">🏆</span>
+    <h2>CAMPEÃO MUNDIAL</h2>
+    <p>${campeao.name}</p>
+    <p style="font-size: 1rem; color: #8ab4f8; margin-top: 12px; letter-spacing: 2px;">
+      WORLD CUP 2026
+    </p>
+  `;
+}
+async function enviarResultadoFinal(resultadoFinal) {
+  const jogo = resultadoFinal[0];
+
+  // Monta o objeto no formato exigido pela API
+  const payload = {
+    equipeA: jogo.timeA.id,
+    equipeB: jogo.timeB.id,
+    golsEquipeA: jogo.golsA,
+    golsEquipeB: jogo.golsB,
+    golsPenaltyTimeA: jogo.penaltis ? jogo.penaltis.golsA : 0,
+    golsPenaltyTimeB: jogo.penaltis ? jogo.penaltis.golsB : 0
+  };
+
+  console.log("Enviando resultado:", payload);
+
+  const resposta = await fetch(`${API_BASE}/FinalResult`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "git-user": GIT_USER
+    },
+    body: JSON.stringify(payload)
+  });
+
+  // Verifica se a API aceitou
+  if (!resposta.ok) {
+    throw new Error(`Erro ao enviar resultado: ${resposta.status}`);
+  }
+
+  const retorno = await resposta.json();
+  console.log("Resposta da API:", retorno);
+
+  return retorno;
+}
+
+function exibirStatusEnvio(sucesso) {
+  const status = document.createElement("p");
+
+  status.style.cssText = `
+    margin-top: 16px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  `;
+
+  if (sucesso) {
+    status.style.color = "#4cff91";
+    status.textContent = "Resultado registrado com sucesso na API!";
+  } else {
+    status.style.color = "#ff6b6b";
+    status.textContent = "Falha ao registrar na API.";
+  }
+
+  secaoCampeao.appendChild(status);
+}
+function inicializarAbas() {
+  const abas = document.querySelectorAll(".aba");
+
+  abas.forEach(aba => {
+    aba.addEventListener("click", () => {
+      // Remove ativa de todas as abas e conteúdos
+      document.querySelectorAll(".aba").forEach(a => a.classList.remove("ativa"));
+      document.querySelectorAll(".aba-conteudo").forEach(c => c.classList.remove("ativa"));
+
+      // Ativa a aba clicada e seu conteúdo
+      aba.classList.add("ativa");
+      document.getElementById(aba.dataset.aba).classList.add("ativa");
+    });
+  });
+}
+
+function navegarParaAba(id) {
+  document.querySelectorAll(".aba").forEach(a => a.classList.remove("ativa"));
+  document.querySelectorAll(".aba-conteudo").forEach(c => c.classList.remove("ativa"));
+
+  document.querySelector(`.aba[data-aba="${id}"]`).classList.add("ativa");
+  document.getElementById(id).classList.add("ativa");
+
+  // Scrolla suavemente para o topo
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
